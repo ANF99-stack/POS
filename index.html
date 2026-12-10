@@ -5,15 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>AE POS PRIANGAN 2</title>
     <!-- PWA & Mobile Web App Meta -->
-    <link rel="manifest" href="/manifest.json">
+    <link rel="manifest" href="./manifest.json">
     <meta name="theme-color" content="#4f46e5">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="KasirKu POS">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <link rel="icon" type="image/svg+xml" href="/icon.svg">
-    <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png">
+    <meta name="apple-mobile-web-app-title" content="AE POS">
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+    <link rel="icon" type="image/svg+xml" href="./icon.svg">
+    <link rel="icon" type="image/png" sizes="192x192" href="./pwa-192x192.png">
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -418,6 +418,15 @@
                 width: 48mm !important;
                 max-width: 48mm !important;
                 margin: 0 auto !important;
+                font-size: var(--receipt-font-size, 10px) !important;
+                line-height: 1.3 !important;
+            }
+            #receipt-content pre {
+                margin: 0 !important;
+                padding: 0 !important;
+                font: inherit !important;
+                line-height: inherit !important;
+                white-space: pre-wrap !important;
             }
             @page {
                 size: 58mm auto;
@@ -427,6 +436,212 @@
         .inbox-action-btn { transform: translateZ(0); }
         .inbox-action-btn:not(:disabled):active { transform: scale(.96); }
         .inbox-action-btn:disabled { pointer-events: none; }
+
+        /* Dashboard cards: responsive sizing and prevent text overflow on tablets */
+        #tab-dashboard .grid > .min-w-0 { min-width: 0; }
+        #tab-dashboard #dashboard-daily-menu-sales > div,
+        #tab-dashboard #dashboard-best-sellers > div { min-width: 0; }
+        #tab-dashboard #dashboard-daily-menu-sales span,
+        #tab-dashboard #dashboard-best-sellers span { min-width: 0; overflow-wrap: anywhere; }
+        #tab-dashboard #dashboard-recent-tx > div { min-width: 0; }
+        #tab-dashboard #dashboard-recent-tx > div > div { min-width: 0; }
+        @media (max-width: 1100px) {
+            #tab-dashboard .max-w-7xl { max-width: 100%; }
+            #tab-dashboard .space-y-4 { row-gap: 12px; }
+        }
+
+        /* Header touch targets: slightly taller and easier to tap on tablet/mobile */
+        header.bg-white.border-b { min-height: 64px !important; }
+        header.bg-white.border-b nav .tab-btn,
+        #header-online-order-btn,
+        #header-online-inbox-btn,
+        #online-order-sound-btn,
+        #header-printer-btn {
+            min-height: 44px !important;
+            padding-top: 10px !important;
+            padding-bottom: 10px !important;
+            box-sizing: border-box !important;
+            touch-action: manipulation;
+        }
+        header.bg-white.border-b nav .tab-btn { padding-left: 13px !important; padding-right: 13px !important; }
+        header.bg-white.border-b nav .tab-btn i,
+        #header-online-order-btn i,
+        #header-online-inbox-btn i,
+        #online-order-sound-btn i,
+        #header-printer-btn i { width: 17px !important; height: 17px !important; }
+        #online-order-sound-btn, #header-printer-btn { min-width: 44px !important; justify-content: center !important; }
+        @media (max-width: 767px) {
+            header.bg-white.border-b { min-height: 62px !important; }
+            header.bg-white.border-b nav .tab-btn,
+            #header-online-order-btn, #header-online-inbox-btn,
+            #online-order-sound-btn, #header-printer-btn {
+                min-height: 42px !important;
+                padding-top: 9px !important;
+                padding-bottom: 9px !important;
+            }
+            header.bg-white.border-b nav .tab-btn { padding-left: 9px !important; padding-right: 9px !important; }
+        }
+        @media (orientation: landscape) and (max-width: 767px) {
+            header.bg-white.border-b nav .tab-btn,
+            #header-online-order-btn, #header-online-inbox-btn,
+            #online-order-sound-btn, #header-printer-btn { min-height: 40px !important; }
+        }
+    
+        /* AE POS: mobile layout refinement for the current index */
+        @media (max-width: 767px) {
+            html, body {
+                width: 100% !important;
+                height: 100% !important;
+                height: 100dvh !important;
+                min-height: 0 !important;
+                max-height: 100dvh !important;
+                overflow: hidden !important;
+            }
+            body {
+                display: flex !important;
+                flex-direction: column !important;
+                padding-top: env(safe-area-inset-top, 0px) !important;
+            }
+            body > header.bg-white.border-b {
+                box-sizing: border-box !important;
+                height: auto !important;
+                min-height: 0 !important;
+                max-height: none !important;
+                flex: 0 0 auto !important;
+                display: grid !important;
+                grid-template-columns: minmax(52px, 1fr) auto auto auto auto !important;
+                grid-template-rows: 36px 38px !important;
+                align-items: center !important;
+                justify-content: stretch !important;
+                gap: 5px !important;
+                padding: 5px 7px 6px !important;
+                overflow: visible !important;
+            }
+            body > header.bg-white.border-b > div:first-child {
+                grid-column: 1 !important;
+                grid-row: 1 !important;
+                min-width: 0 !important;
+                gap: 5px !important;
+            }
+            body > header.bg-white.border-b > div:first-child h1 {
+                font-size: 11px !important;
+                white-space: nowrap !important;
+            }
+            #brand-badge-header { display: none !important; }
+            body > header.bg-white.border-b > nav {
+                grid-column: 1 / -1 !important;
+                grid-row: 2 !important;
+                width: 100% !important;
+                min-width: 0 !important;
+                display: grid !important;
+                grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+                gap: 4px !important;
+                padding: 3px !important;
+                margin: 0 !important;
+                overflow: visible !important;
+            }
+            body > header.bg-white.border-b > nav .tab-btn {
+                min-width: 0 !important;
+                justify-content: center !important;
+                padding: 7px 2px !important;
+                gap: 4px !important;
+                white-space: nowrap !important;
+            }
+            body > header.bg-white.border-b > nav .tab-btn span {
+                display: inline !important;
+                font-size: 10px !important;
+            }
+            #header-online-order-btn {
+                grid-column: 2 !important;
+                grid-row: 1 !important;
+                padding: 7px !important;
+                justify-content: center !important;
+            }
+            #header-online-inbox-btn {
+                grid-column: 3 !important;
+                grid-row: 1 !important;
+                padding: 7px !important;
+                justify-content: center !important;
+            }
+            #online-order-sound-btn {
+                grid-column: 4 !important;
+                grid-row: 1 !important;
+                padding: 7px !important;
+            }
+            body > header.bg-white.border-b > div:last-child {
+                grid-column: 5 !important;
+                grid-row: 1 !important;
+                min-width: 0 !important;
+                justify-content: flex-end !important;
+                gap: 4px !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            #header-printer-btn { padding: 7px !important; }
+            #role-icon { display: none !important; }
+            #current-role-badge { display: none !important; }
+            body > main {
+                width: 100% !important;
+                flex: 1 1 0% !important;
+                height: auto !important;
+                min-height: 0 !important;
+                max-height: none !important;
+                overflow: hidden !important;
+            }
+            #tab-pos {
+                height: 100% !important;
+                min-height: 0 !important;
+                overflow: hidden !important;
+            }
+            #pos-catalog-panel, #pos-cart-panel {
+                min-height: 0 !important;
+                max-height: 100% !important;
+            }
+            #pos-catalog-panel {
+                overflow: hidden !important;
+            }
+            #pos-catalog-panel .overflow-y-auto,
+            #pos-cart-panel .cart-scroll-area,
+            .tab-content:not(#tab-pos) {
+                -webkit-overflow-scrolling: touch !important;
+                overscroll-behavior: contain !important;
+            }
+            .tab-content:not(#tab-pos) {
+                height: 100% !important;
+                min-height: 0 !important;
+                overflow-y: auto !important;
+                padding: 10px !important;
+                padding-bottom: max(18px, env(safe-area-inset-bottom, 18px)) !important;
+            }
+            #login-overlay, #menu-type-overlay {
+                box-sizing: border-box !important;
+                overflow-y: auto !important;
+                align-items: center !important;
+                justify-content: center !important;
+                padding: max(12px, env(safe-area-inset-top, 12px)) 12px max(12px, env(safe-area-inset-bottom, 12px)) !important;
+            }
+            #login-overlay > div, #menu-type-overlay > div {
+                max-height: calc(100dvh - 24px) !important;
+                overflow-y: auto !important;
+                flex-shrink: 0 !important;
+            }
+            #login-overlay > div > div { padding: 16px !important; }
+            #mobile-floating-cart-bar {
+                padding-bottom: max(8px, env(safe-area-inset-bottom, 8px)) !important;
+            }
+        }
+        @media (max-width: 380px) {
+            body > header.bg-white.border-b {
+                grid-template-columns: minmax(45px, 1fr) auto auto auto auto !important;
+                gap: 3px !important;
+                padding-left: 5px !important;
+                padding-right: 5px !important;
+            }
+            body > header.bg-white.border-b > nav .tab-btn span { font-size: 9px !important; }
+            #header-online-order-btn, #header-online-inbox-btn,
+            #online-order-sound-btn, #header-printer-btn { padding: 6px 5px !important; }
+        }
+
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 h-full min-h-full max-h-[100dvh] flex flex-col overflow-hidden">
@@ -466,8 +681,43 @@
         </div>
     </div>
 
+
+    <!-- ================= PILIH TYPE MENU SETELAH LOGIN ================= -->
+    <div id="menu-type-overlay" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-[60] hidden items-center justify-center p-4">
+        <div class="w-full max-w-lg bg-white rounded-3xl shadow-2xl overflow-hidden border border-slate-200">
+            <div class="p-6 sm:p-7 bg-slate-900 text-white">
+                <div class="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center mb-3">
+                    <i data-lucide="utensils" class="w-6 h-6"></i>
+                </div>
+                <p class="text-xs font-bold tracking-[.18em] text-indigo-300 uppercase">Pengaturan awal kasir</p>
+                <h2 class="text-xl sm:text-2xl font-extrabold mt-1">Pilih Type Menu</h2>
+                <p class="text-sm text-slate-300 mt-2">Pilih sumber menu yang akan digunakan pada sesi kasir ini.</p>
+                <p id="menu-type-account-label" class="text-xs text-slate-400 mt-3"></p>
+            </div>
+            <div class="p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button type="button" onclick="selectMenuType('REGULER')" class="group text-left p-4 rounded-2xl border-2 border-indigo-200 bg-indigo-50 hover:border-indigo-500 hover:bg-indigo-100 transition-all">
+                    <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center mb-3">
+                        <i data-lucide="book-open" class="w-5 h-5"></i>
+                    </div>
+                    <div class="font-extrabold text-slate-900">MENU REGULER</div>
+                    <div class="text-xs text-slate-600 mt-1">Mengambil daftar menu dari sheet MENU REGULER.</div>
+                    <div class="text-[10px] font-bold text-indigo-700 mt-3">PILIH MENU REGULER →</div>
+                </button>
+                <button type="button" onclick="selectMenuType('EXISTING')" class="group text-left p-4 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:border-slate-500 hover:bg-slate-100 transition-all">
+                    <div class="w-10 h-10 rounded-xl bg-slate-700 text-white flex items-center justify-center mb-3">
+                        <i data-lucide="layers" class="w-5 h-5"></i>
+                    </div>
+                    <div class="font-extrabold text-slate-900">MENU EXISTING</div>
+                    <div class="text-xs text-slate-600 mt-1">Mengambil daftar menu dari sheet Products seperti sistem saat ini.</div>
+                    <div class="text-[10px] font-bold text-slate-700 mt-3">PILIH MENU EXISTING →</div>
+                </button>
+            </div>
+            <div class="px-5 pb-5 text-center text-[11px] text-slate-400">Pilihan disimpan pada akun kasir dan digunakan kembali saat halaman di-refresh.</div>
+        </div>
+    </div>
+
     <!-- ================= HEADER UTAMA ================= -->
-    <header class="bg-white border-b border-slate-200 h-14 flex items-center justify-between px-3 md:px-6 z-20 shrink-0 shadow-sm">
+    <header class="bg-white border-b border-slate-200 h-16 flex items-center justify-between px-3 md:px-6 z-20 shrink-0 shadow-sm">
         <div class="flex items-center space-x-2">
             <div class="bg-brand-600 text-white p-1.5 rounded-lg shadow-sm flex items-center justify-center">
                 <i data-lucide="store" class="w-4 h-4 md:w-5 md:h-5"></i>
@@ -630,6 +880,19 @@
                     </label>
                 </div>
 
+                <!-- Nama customer untuk transaksi dan struk -->
+                <div class="px-3 py-2.5 bg-white border-b border-slate-200 shrink-0">
+                    <label for="cart-customer-name" class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Nama Customer</label>
+                    <input
+                        id="cart-customer-name"
+                        type="text"
+                        maxlength="80"
+                        autocomplete="off"
+                        placeholder="Masukkan nama customer (opsional)"
+                        class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-slate-50 text-xs font-semibold text-slate-800 placeholder:font-normal placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500"
+                    >
+                </div>
+
                 <!-- Cart Items List (Mengisi seluruh ruang tinggi ke bawah dan scroll mulus tanpa terpotong) -->
                 <div id="cart-items" class="cart-scroll-area flex-1 min-h-0 overflow-y-auto p-2.5 sm:p-3 space-y-2 divide-y divide-slate-100 overscroll-contain">
                     <div class="text-center py-6 text-slate-400">
@@ -679,57 +942,57 @@
                 </div>
 
                 <!-- Statistic Cards -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-5">
-                    <div class="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-sm flex items-center space-x-4">
-                        <div class="w-12 h-12 sm:w-14 sm:h-14 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center shrink-0">
-                            <i data-lucide="wallet" class="w-6 h-6 sm:w-7 sm:h-7"></i>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5 gap-3 sm:gap-4">
+                    <div class="min-w-0 bg-white p-3 sm:p-4 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-3">
+                        <div class="w-10 h-10 sm:w-12 sm:h-12 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center shrink-0">
+                            <i data-lucide="wallet" class="w-5 h-5 sm:w-6 sm:h-6"></i>
                         </div>
-                        <div>
-                            <p class="text-[10px] sm:text-xs font-medium text-slate-500 uppercase tracking-wider">Total Penjualan</p>
-                            <h3 class="text-lg sm:text-xl font-bold text-slate-900 mt-1 font-mono tabular-nums" id="stat-total-sales">Rp 0</h3>
-                        </div>
-                    </div>
-                    <div class="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-sm flex items-center space-x-4">
-                        <div class="w-12 h-12 sm:w-14 sm:h-14 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center shrink-0">
-                            <i data-lucide="receipt" class="w-6 h-6 sm:w-7 sm:h-7"></i>
-                        </div>
-                        <div>
-                            <p class="text-[10px] sm:text-xs font-medium text-slate-500 uppercase tracking-wider">Jumlah Transaksi</p>
-                            <h3 class="text-lg sm:text-xl font-bold text-slate-900 mt-1 font-mono tabular-nums" id="stat-total-transactions">0 Transaksi</h3>
+                        <div class="min-w-0 flex-1">
+                            <p class="text-[9px] sm:text-[10px] xl:text-xs font-semibold text-slate-500 uppercase tracking-wide leading-tight">Total Penjualan</p>
+                            <h3 class="text-base sm:text-lg xl:text-xl font-bold text-slate-900 mt-1 font-mono tabular-nums leading-tight break-words" id="stat-total-sales">Rp 0</h3>
                         </div>
                     </div>
-                    <div class="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-sm flex items-center space-x-4">
-                        <div class="w-12 h-12 sm:w-14 sm:h-14 bg-violet-50 text-violet-600 rounded-2xl flex items-center justify-center shrink-0">
-                            <i data-lucide="shopping-bag" class="w-6 h-6 sm:w-7 sm:h-7"></i>
+                    <div class="min-w-0 bg-white p-3 sm:p-4 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-3">
+                        <div class="w-10 h-10 sm:w-12 sm:h-12 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center shrink-0">
+                            <i data-lucide="receipt" class="w-5 h-5 sm:w-6 sm:h-6"></i>
                         </div>
-                        <div>
-                            <p class="text-[10px] sm:text-xs font-medium text-slate-500 uppercase tracking-wider">Menu Terjual</p>
-                            <h3 class="text-lg sm:text-xl font-bold text-slate-900 mt-1 font-mono tabular-nums" id="stat-total-items-sold">0 Porsi</h3>
-                        </div>
-                    </div>
-                    <div class="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-sm flex items-center space-x-4">
-                        <div class="w-12 h-12 sm:w-14 sm:h-14 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center shrink-0">
-                            <i data-lucide="banknote" class="w-6 h-6 sm:w-7 sm:h-7"></i>
-                        </div>
-                        <div>
-                            <p class="text-[10px] sm:text-xs font-medium text-slate-500 uppercase tracking-wider">Total Cash</p>
-                            <h3 class="text-lg sm:text-xl font-bold text-slate-900 mt-1 font-mono tabular-nums" id="stat-total-cash">Rp 0</h3>
+                        <div class="min-w-0 flex-1">
+                            <p class="text-[9px] sm:text-[10px] xl:text-xs font-semibold text-slate-500 uppercase tracking-wide leading-tight">Jumlah Transaksi</p>
+                            <h3 class="text-base sm:text-lg xl:text-xl font-bold text-slate-900 mt-1 font-mono tabular-nums leading-tight break-words" id="stat-total-transactions">0 Transaksi</h3>
                         </div>
                     </div>
-                    <div class="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-sm flex items-center space-x-4">
-                        <div class="w-12 h-12 sm:w-14 sm:h-14 bg-cyan-50 text-cyan-600 rounded-2xl flex items-center justify-center shrink-0">
-                            <i data-lucide="qr-code" class="w-6 h-6 sm:w-7 sm:h-7"></i>
+                    <div class="min-w-0 bg-white p-3 sm:p-4 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-3">
+                        <div class="w-10 h-10 sm:w-12 sm:h-12 bg-violet-50 text-violet-600 rounded-xl flex items-center justify-center shrink-0">
+                            <i data-lucide="shopping-bag" class="w-5 h-5 sm:w-6 sm:h-6"></i>
                         </div>
-                        <div>
-                            <p class="text-[10px] sm:text-xs font-medium text-slate-500 uppercase tracking-wider">Total QRIS</p>
-                            <h3 class="text-lg sm:text-xl font-bold text-slate-900 mt-1 font-mono tabular-nums" id="stat-total-qris">Rp 0</h3>
+                        <div class="min-w-0 flex-1">
+                            <p class="text-[9px] sm:text-[10px] xl:text-xs font-semibold text-slate-500 uppercase tracking-wide leading-tight">Menu Terjual</p>
+                            <h3 class="text-base sm:text-lg xl:text-xl font-bold text-slate-900 mt-1 font-mono tabular-nums leading-tight break-words" id="stat-total-items-sold">0 Porsi</h3>
+                        </div>
+                    </div>
+                    <div class="min-w-0 bg-white p-3 sm:p-4 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-3">
+                        <div class="w-10 h-10 sm:w-12 sm:h-12 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center shrink-0">
+                            <i data-lucide="banknote" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <p class="text-[9px] sm:text-[10px] xl:text-xs font-semibold text-slate-500 uppercase tracking-wide leading-tight">Total Cash</p>
+                            <h3 class="text-base sm:text-lg xl:text-xl font-bold text-slate-900 mt-1 font-mono tabular-nums leading-tight break-words" id="stat-total-cash">Rp 0</h3>
+                        </div>
+                    </div>
+                    <div class="min-w-0 bg-white p-3 sm:p-4 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-3">
+                        <div class="w-10 h-10 sm:w-12 sm:h-12 bg-cyan-50 text-cyan-600 rounded-xl flex items-center justify-center shrink-0">
+                            <i data-lucide="qr-code" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <p class="text-[9px] sm:text-[10px] xl:text-xs font-semibold text-slate-500 uppercase tracking-wide leading-tight">Total QRIS</p>
+                            <h3 class="text-base sm:text-lg xl:text-xl font-bold text-slate-900 mt-1 font-mono tabular-nums leading-tight break-words" id="stat-total-qris">Rp 0</h3>
                         </div>
                     </div>
                 </div>
 
                 <!-- Lower Section -->
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
-                    <div class="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col h-72 sm:h-80">
+                <div class="grid grid-cols-1 lg:grid-cols-2 2xl:grid-cols-3 gap-3 sm:gap-4">
+                    <div class="min-w-0 bg-white p-3 sm:p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col min-h-[280px] h-72 sm:h-80">
                         <div class="flex items-center justify-between mb-3 sm:mb-4 shrink-0">
                             <h3 class="font-bold text-slate-800 text-sm sm:text-base flex items-center space-x-2">
                                 <i data-lucide="clipboard-list" class="w-4 h-4 sm:w-5 sm:h-5 text-brand-600"></i>
@@ -742,7 +1005,7 @@
                         </div>
                         <div id="dashboard-daily-menu-sales" class="space-y-1 overflow-y-auto pr-1 flex-1 font-mono text-xs tabular-nums"></div>
                     </div>
-                    <div class="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col h-72 sm:h-80">
+                    <div class="min-w-0 bg-white p-3 sm:p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col min-h-[280px] h-72 sm:h-80">
                         <div class="flex items-center justify-between mb-3 sm:mb-4 shrink-0">
                             <h3 class="font-bold text-slate-800 text-sm sm:text-base flex items-center space-x-2">
                                 <i data-lucide="award" class="w-4 h-4 sm:w-5 sm:h-5 text-amber-500"></i>
@@ -751,7 +1014,7 @@
                         </div>
                         <div id="dashboard-best-sellers" class="space-y-2 overflow-y-auto pr-1 flex-1"></div>
                     </div>
-                    <div class="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col h-72 sm:h-80">
+                    <div class="min-w-0 bg-white p-3 sm:p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col min-h-[280px] h-72 sm:h-80">
                         <div class="flex items-center justify-between mb-3 sm:mb-4 shrink-0">
                             <h3 class="font-bold text-slate-800 text-sm sm:text-base flex items-center space-x-2">
                                 <i data-lucide="clock" class="w-4 h-4 sm:w-5 sm:h-5 text-brand-600"></i>
@@ -789,20 +1052,17 @@
                     </div>
 
                     <div class="mb-4 rounded-xl border border-slate-200 bg-white p-3.5">
-                        <h4 class="text-sm font-bold text-slate-800 mb-1">Edit Header & Footer Struk</h4>
-                        <p class="text-[11px] text-slate-500 mb-3">Teks ini digunakan pada struk transaksi dan SUMMARY PENJUALAN. Setiap baris akan dicetak sebagai baris terpisah.</p>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                            <label class="block text-xs font-semibold text-slate-700">Header tambahan
-                                <textarea id="receipt-header-custom" rows="3" placeholder="Contoh: NGEUMI INDIHIANG&#10;Alamat / nomor telepon" class="mt-1 w-full rounded-lg border border-slate-300 p-2 text-xs font-normal focus:ring-2 focus:ring-brand-500 focus:outline-none"></textarea>
-                            </label>
-                            <label class="block text-xs font-semibold text-slate-700">Footer struk
-                                <textarea id="receipt-footer-custom" rows="3" placeholder="Contoh: Terima kasih atas kunjungan Anda&#10;Silakan datang kembali" class="mt-1 w-full rounded-lg border border-slate-300 p-2 text-xs font-normal focus:ring-2 focus:ring-brand-500 focus:outline-none"></textarea>
-                            </label>
+                        <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
+                            <div>
+                                <h4 class="text-sm font-bold text-slate-800">Perhitungan Stok & Sisa Matang</h4>
+                                <p class="text-[11px] text-slate-500">Penjualan dihitung otomatis dari jumlah menu yang terjual pada POS ini. Isi stok awal sebelum mulai operasional.</p>
+                            </div>
+                            <span id="stock-brand-label" class="rounded-lg bg-indigo-50 px-2.5 py-1 text-[10px] font-bold text-indigo-700">-</span>
                         </div>
-                        <div class="flex flex-wrap gap-2 mt-3">
-                            <button onclick="saveReceiptHeaderFooter()" class="px-3 py-2 rounded-lg bg-brand-600 text-white text-xs font-semibold hover:opacity-90">Simpan Header & Footer</button>
-                            <button onclick="resetReceiptHeaderFooter()" class="px-3 py-2 rounded-lg border border-slate-300 text-slate-700 text-xs font-semibold hover:bg-slate-50">Kembalikan Default</button>
+                        <div id="stock-calculation-content" class="space-y-3">
+                            <p class="text-xs text-slate-400">Perhitungan stok akan tampil sesuai brand akun POS.</p>
                         </div>
+                        <p class="mt-3 text-[10px] text-slate-400">Catatan: perubahan stok awal tersimpan otomatis pada perangkat dan akun POS yang sedang login.</p>
                     </div>
                     <div class="flex flex-wrap gap-2">
                         <button onclick="connectBluetoothThermal58mm()" id="dashboard-connect-btn" class="px-4 py-2.5 rounded-xl bg-brand-600 text-white text-xs font-semibold hover:opacity-90 flex items-center gap-1.5 cursor-pointer">
@@ -848,7 +1108,7 @@
             <div class="max-w-7xl mx-auto space-y-6">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
-                        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Menu Cabang Aktif</h2>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Menu Cabang Aktif</h2><span id="active-menu-type-label" class="inline-flex mt-2 px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-[10px] font-extrabold tracking-wide">MENU EXISTING</span>
                         <p class="text-xs sm:text-sm text-slate-500">Daftar produk dan menu yang otomatis disesuaikan dengan brand outlet Anda.</p>
                     </div>
                     <button onclick="loadProductsForAccount()" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 flex items-center gap-1.5 self-start sm:self-auto cursor-pointer">
@@ -1004,6 +1264,20 @@
                 <button onclick="connectBluetoothThermal58mm()" class="px-3 py-1.5 rounded-lg bg-brand-600 text-white text-xs font-semibold cursor-pointer">
                     Pairing
                 </button>
+            </div>
+            <div class="p-3 rounded-xl border border-slate-200 space-y-2">
+                <div>
+                    <div class="text-xs font-bold text-slate-800">Ukuran Font Thermal</div>
+                    <div class="text-[11px] text-slate-500">Berlaku untuk struk transaksi, rekap harian, dan test print.</div>
+                </div>
+                <select id="thermal-font-size-select" onchange="setThermalFontSize(this.value)" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    <option value="small">Kecil</option>
+                    <option value="normal">Normal</option>
+                    <option value="large">Besar</option>
+                </select>
+                <div class="rounded-lg bg-slate-50 border border-slate-100 px-3 py-2">
+                    <div id="thermal-font-preview" class="font-mono text-slate-800 text-center">Contoh teks struk 58mm</div>
+                </div>
             </div>
             <div class="flex items-center justify-between p-3 rounded-xl border border-slate-200">
                 <div>
@@ -1173,6 +1447,75 @@
     const ONLINE_ORDER_FORM_URL = "https://anf99-stack.github.io/ONLINE_ORDER";
     
     // 2. Storage Keys untuk persistensi (Refreshed tidak logout, tetap di halaman terakhir)
+
+    // Satu sesi login hanya berlaku sampai tanggal kalender lokal berganti.
+    const STORAGE_KEY_SESSION_DAY = 'pos_session_local_day_v1';
+    function getPOSLocalDay(date = new Date()) {
+        return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+    }
+    function logoutPOSAtDayChange(showMessage = true) {
+        const username = String(currentPOSAccount?.username || '').trim();
+        try {
+            localStorage.removeItem(STORAGE_KEY_ACCOUNT);
+            localStorage.setItem(STORAGE_KEY_TAB, 'pos');
+            if (username) {
+                localStorage.removeItem('pos_cart_' + username);
+                localStorage.removeItem('pos_shift_started_' + username);
+                localStorage.removeItem('pos_shift_id_' + username);
+            }
+            localStorage.setItem(STORAGE_KEY_SESSION_DAY, getPOSLocalDay());
+        } catch (e) {}
+
+        currentPOSAccount = null;
+        currentShiftStartedAt = null;
+        currentShiftId = null;
+        posCart = [];
+        posProducts = [];
+        pendingCheckout = null;
+        lastCompletedTransaction = null;
+
+        const login = document.getElementById('login-overlay');
+        if (login) login.classList.remove('hidden');
+        const usernameInput = document.getElementById('login-username');
+        const passwordInput = document.getElementById('login-password');
+        if (usernameInput) usernameInput.value = '';
+        if (passwordInput) passwordInput.value = '';
+
+        ['checkout-modal', 'menu-type-overlay', 'online-order-inbox-modal'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) { el.classList.add('hidden'); el.classList.remove('flex'); }
+        });
+        try {
+            const discountInput = document.getElementById('cart-discount-input');
+            if (discountInput) discountInput.value = '0';
+            renderPOSCart();
+            switchTab('pos');
+        } catch (e) {}
+
+        if (showMessage) {
+            const message = 'Tanggal telah berganti. Perangkat otomatis logout. Silakan login kembali.';
+            if (typeof notifyPOS === 'function') notifyPOS(message);
+            else window.alert(message);
+        }
+    }
+    function checkPOSSessionDay() {
+        let storedDay = '';
+        try { storedDay = localStorage.getItem(STORAGE_KEY_SESSION_DAY) || ''; } catch (e) {}
+        const today = getPOSLocalDay();
+        if (storedDay && storedDay !== today) {
+            logoutPOSAtDayChange(true);
+            return true;
+        }
+        return false;
+    }
+    function startPOSDayChangeWatcher() {
+        window.setInterval(checkPOSSessionDay, 10000);
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) checkPOSSessionDay();
+        });
+        window.addEventListener('focus', checkPOSSessionDay);
+    }
+
     const STORAGE_KEY_ACCOUNT = 'pos_active_account_v1';
     const STORAGE_KEY_TAB = 'pos_active_tab_v1';
     const STORAGE_KEY_AUTO_PRINT = 'pos_auto_print_58mm_v1';
@@ -1181,6 +1524,7 @@
 
     let currentPOSAccount = null;
     let posProducts = [];
+    let activeMenuType = ''; // REGULER atau EXISTING
     let posCart = [];
     let posTransactions = [];
     let currentShiftStartedAt = null;
@@ -1276,6 +1620,56 @@
     }
 
     // Bangun ESC/POS Bytes untuk Printer Bluetooth Thermal 58mm
+    // Pengaturan ukuran font thermal 58mm, tersimpan per perangkat/browser.
+    const THERMAL_FONT_SIZE_KEY = 'ae_pos_thermal_font_size_v1';
+    const THERMAL_FONT_PRESETS = {
+        small:  { label: 'Kecil',  escPos: 0x01, browserPx: 8 },
+        normal: { label: 'Normal', escPos: 0x00, browserPx: 10 },
+        large:  { label: 'Besar',  escPos: 0x01, browserPx: 12 }
+    };
+    function getThermalFontSize() {
+        try {
+            const value = localStorage.getItem(THERMAL_FONT_SIZE_KEY) || 'normal';
+            return THERMAL_FONT_PRESETS[value] ? value : 'normal';
+        } catch (e) { return 'normal'; }
+    }
+    function getThermalFontPreset() {
+        return THERMAL_FONT_PRESETS[getThermalFontSize()] || THERMAL_FONT_PRESETS.normal;
+    }
+    function getThermalBrowserFontPx() {
+        return getThermalFontPreset().browserPx;
+    }
+    function applyThermalFontPreview() {
+        const select = document.getElementById('thermal-font-size-select');
+        const preview = document.getElementById('thermal-font-preview');
+        const preset = getThermalFontPreset();
+        if (select) select.value = getThermalFontSize();
+        if (preview) {
+            preview.style.fontSize = preset.browserPx + 'px';
+            preview.style.lineHeight = '1.35';
+            preview.textContent = 'Contoh teks struk 58mm';
+        }
+    }
+    function setThermalFontSize(value) {
+        const safeValue = THERMAL_FONT_PRESETS[value] ? value : 'normal';
+        try { localStorage.setItem(THERMAL_FONT_SIZE_KEY, safeValue); } catch (e) {}
+        applyThermalFontPreview();
+        notifyPOS('Ukuran font thermal diatur ke ' + THERMAL_FONT_PRESETS[safeValue].label + '.');
+    }
+    function applyThermalFontToPrintArea() {
+        const area = document.getElementById('receipt-print-area');
+        if (area) area.style.setProperty('--receipt-font-size', getThermalBrowserFontPx() + 'px');
+    }
+    function getThermalEscPosInitBytes() {
+        // ESC M 1 = Font B (lebih kecil); ESC M 0 = Font A (normal).
+        // GS ! 1 = tinggi karakter 2x tanpa memperlebar karakter sehingga
+        // format 32 kolom 58mm tetap tidak terpotong.
+        const mode = getThermalFontSize();
+        if (mode === 'small') return [0x1B, 0x4D, 0x01, 0x1D, 0x21, 0x00];
+        if (mode === 'large') return [0x1B, 0x4D, 0x00, 0x1D, 0x21, 0x01];
+        return [0x1B, 0x4D, 0x00, 0x1D, 0x21, 0x00];
+    }
+
     function buildEscPos58mmReceipt(tx, feedLines = 4) {
         const encoder = new TextEncoder();
         const chunks = [];
@@ -1288,7 +1682,8 @@
 
         // 1. Reset / Init Printer
         pushBytes(0x1B, 0x40);
-        pushBytes(0x1D, 0x21, 0x00);
+        // Terapkan pilihan ukuran font dari pengaturan printer (Bluetooth ESC/POS).
+        pushBytes(...getThermalEscPosInitBytes());
 
         // 2. Header Centered
         pushBytes(0x1B, 0x61, 0x01); // Center
@@ -1308,6 +1703,9 @@
         pushLine(formatLine58mm('No. Inv', String(tx.invoice || tx.id || '-')));
         pushLine(formatLine58mm('Waktu', String(tx.date || '-')));
         pushLine(formatLine58mm('Kasir', String(tx.cashier || '-')));
+        if (String(tx.customerName || '').trim()) {
+            pushLine(formatLine58mm('Customer', String(tx.customerName).trim()));
+        }
         pushLine(formatLine58mm('Omset', String(tx.salesSource || 'Reguler')));
         pushLine('--------------------------------');
 
@@ -1359,6 +1757,9 @@
         lines.push(formatLine58mm('No. Inv', String(tx.invoice || tx.id || '-')));
         lines.push(formatLine58mm('Waktu', String(tx.date || '-')));
         lines.push(formatLine58mm('Kasir', String(tx.cashier || '-')));
+        if (String(tx.customerName || '').trim()) {
+            lines.push(formatLine58mm('Customer', String(tx.customerName).trim()));
+        }
         lines.push(formatLine58mm('Omset', String(tx.salesSource || 'Reguler')));
         lines.push('--------------------------------');
         for (const item of tx.items || []) {
@@ -1570,7 +1971,8 @@
         // Selalu update DOM area print browser
         const printArea = document.getElementById('receipt-print-area');
         if (printArea) {
-            printArea.innerHTML = `<div id="receipt-content" class="mx-auto w-[48mm] max-w-[48mm] bg-white text-black font-mono text-[10px] leading-snug"><pre class="whitespace-pre-wrap font-mono">${esc(buildPlainText58mmReceipt(tx))}</pre></div>`;
+            printArea.innerHTML = `<div id="receipt-content" class="mx-auto w-[48mm] max-w-[48mm] bg-white text-black font-mono" style="font-size:${getThermalBrowserFontPx()}px;line-height:1.3"><pre class="whitespace-pre-wrap font-mono">${esc(buildPlainText58mmReceipt(tx))}</pre></div>`;
+            applyThermalFontToPrintArea();
         }
 
         // Jika Bluetooth terhubung, cetak langsung via ESC/POS 32 kolom
@@ -1696,7 +2098,8 @@
             for (let i = 0; i < enc.length; i++) chunks.push(enc[i]);
         };
         const pushLine = (t = '') => { pushText(t); pushBytes(0x0A); };
-        pushBytes(0x1B, 0x40, 0x1D, 0x21, 0x00);
+        pushBytes(0x1B, 0x40);
+        pushBytes(...getThermalEscPosInitBytes());
         pushBytes(0x1B, 0x61, 0x01); // center
         receiptCustomLines('header').forEach(line => wrapText58mm(line).forEach(l => pushLine(l)));
         pushBytes(0x1B, 0x45, 0x01);
@@ -1769,7 +2172,8 @@
         // Update print area browser
         const printArea = document.getElementById('receipt-print-area');
         if (printArea) {
-            printArea.innerHTML = `<div id="receipt-content" class="mx-auto w-[48mm] max-w-[48mm] bg-white text-black font-mono text-[10px] leading-snug"><pre class="whitespace-pre-wrap font-mono">${esc(buildPlainTextDailySalesRecap(data))}</pre></div>`;
+            printArea.innerHTML = `<div id="receipt-content" class="mx-auto w-[48mm] max-w-[48mm] bg-white text-black font-mono" style="font-size:${getThermalBrowserFontPx()}px;line-height:1.3"><pre class="whitespace-pre-wrap font-mono">${esc(buildPlainTextDailySalesRecap(data))}</pre></div>`;
+            applyThermalFontToPrintArea();
         }
 
         // Utamakan cetak langsung ke printer Bluetooth 58mm.
@@ -1807,6 +2211,7 @@
     function openPrinterModal() {
         document.getElementById('printer-config-modal')?.classList.remove('hidden');
         document.getElementById('printer-config-modal')?.classList.add('flex');
+        applyThermalFontPreview();
     }
     function closePrinterModal() {
         document.getElementById('printer-config-modal')?.classList.add('hidden');
@@ -1942,7 +2347,8 @@
             // ke listPosAccounts/client-side password matching.
             if (!account) throw new Error(authError?.message || 'Username atau password tidak valid. Pastikan akun aktif.');
 
-            await activateUserSession(account);
+            try { localStorage.setItem(STORAGE_KEY_SESSION_DAY, getPOSLocalDay()); } catch (e) {}
+        await activateUserSession(account);
         } catch(e) { notifyPOS(e.message, true); }
         finally { if (btn) { btn.disabled = false; btn.querySelector('span').textContent = 'Masuk ke Menu Kasir'; } }
     }
@@ -1964,15 +2370,15 @@
             posType: normalizedType
         };
 
-        // Simpan sesi dan identitas shift yang tetap sama saat halaman di-refresh.
         try {
             const shiftState = ensurePOSShiftIdentity(currentPOSAccount.username);
             currentShiftStartedAt = shiftState.startedAt;
             currentShiftId = shiftState.shiftId;
-            localStorage.setItem(STORAGE_KEY_ACCOUNT, JSON.stringify(currentPOSAccount));
             posTransactions = JSON.parse(localStorage.getItem('pos_tx_' + currentPOSAccount.username) || '[]');
+            posCart = JSON.parse(localStorage.getItem('pos_cart_' + currentPOSAccount.username) || '[]');
         } catch(e) {
             posTransactions = [];
+            posCart = [];
             currentShiftStartedAt = Date.now();
             currentShiftId = 'SHIFT-' + currentShiftStartedAt + '-' + Math.random().toString(36).slice(2, 9).toUpperCase();
         }
@@ -1980,15 +2386,57 @@
         document.getElementById('login-overlay').classList.add('hidden');
         setPOSBrand(currentPOSAccount.brand);
 
+        const savedMenuType = String(currentPOSAccount.menuType || '').toUpperCase();
+        if (savedMenuType === 'REGULER' || savedMenuType === 'EXISTING') {
+            await applyMenuType(savedMenuType);
+        } else {
+            showMenuTypeSelector();
+        }
+    }
+
+    function showMenuTypeSelector() {
+        const overlay = document.getElementById('menu-type-overlay');
+        const label = document.getElementById('menu-type-account-label');
+        if (label) label.textContent = (currentPOSAccount?.username || 'Kasir') + ' · ' +
+            (currentPOSAccount?.brand || '-') + ' · ' + (currentPOSAccount?.resto || 'Resto');
+        if (overlay) {
+            overlay.classList.remove('hidden');
+            overlay.classList.add('flex');
+        }
+        if (window.lucide) lucide.createIcons();
+    }
+
+    async function selectMenuType(type) {
+        const menuType = String(type || '').toUpperCase();
+        if (!['REGULER', 'EXISTING'].includes(menuType) || !currentPOSAccount) return;
+        const buttons = document.querySelectorAll('#menu-type-overlay button');
+        buttons.forEach(b => b.disabled = true);
+        try {
+            await applyMenuType(menuType);
+            notifyPOS('Menu ' + (menuType === 'REGULER' ? 'REGULER' : 'EXISTING') + ' aktif.');
+        } catch (e) {
+            notifyPOS('Gagal memuat menu: ' + e.message, true);
+        } finally {
+            buttons.forEach(b => b.disabled = false);
+        }
+    }
+
+    async function applyMenuType(menuType) {
+        activeMenuType = menuType;
+        currentPOSAccount.menuType = menuType;
+        try { localStorage.setItem(STORAGE_KEY_ACCOUNT, JSON.stringify(currentPOSAccount)); } catch(e) {}
+        setPOSBrand(currentPOSAccount.brand);
         await loadProductsForAccount();
+        const overlay = document.getElementById('menu-type-overlay');
+        if (overlay) {
+            overlay.classList.add('hidden');
+            overlay.classList.remove('flex');
+        }
         renderPOSCart();
         renderHistory();
         refreshDashboard();
-
-        // Kembalikan ke tab terakhir yang disimpan
         const savedTab = localStorage.getItem(STORAGE_KEY_TAB) || 'pos';
         switchTab(savedTab);
-        notifyPOS('Login berhasil · ' + currentPOSAccount.brand + ' · ' + (currentPOSAccount.resto || 'Resto') + ' · ' + (currentPOSAccount.posType || 'TIPE POS BELUM DIATUR'));
     }
 
     // Tutup shift: sinkronkan transaksi lokal, minta GAS mengarsipkan shift,
@@ -2156,24 +2604,34 @@
     // Load Produk dari Spreadsheet
     async function loadProductsForAccount() {
         const grid = document.getElementById('product-grid');
-        if (grid) grid.innerHTML = '<p class="col-span-full p-6 text-slate-500 text-sm">Memuat inventaris brand…</p>';
+        if (grid) grid.innerHTML = '<p class="col-span-full p-6 text-slate-500 text-sm">Memuat menu…</p>';
         const brand = String(currentPOSAccount?.brand || 'LAZATTO').toUpperCase();
+        const menuType = String(activeMenuType || currentPOSAccount?.menuType || 'EXISTING').toUpperCase();
+        const cacheKey = 'pos_products_cache_' + brand + '_' + menuType;
         try {
-            const data = await posApi({ action: 'getProducts' });
+            const data = await posApi({ action: 'getProducts', menuType });
+            if (!data || data.status !== 'success') throw new Error(data?.message || 'Menu gagal dimuat.');
             posProducts = (data.products || [])
-                .filter(p => String(p.brand || '').toUpperCase() === brand && p.active !== false && String(p.status || 'AKTIF').toUpperCase() !== 'NONAKTIF')
+                .filter(p => (!p.brand || String(p.brand).toUpperCase() === brand) &&
+                    p.active !== false && String(p.status || 'AKTIF').toUpperCase() !== 'NONAKTIF')
                 .map(p => ({ ...p, category: getProductCategory(p) }));
-            try { localStorage.setItem('pos_products_cache_' + brand, JSON.stringify(posProducts)); } catch(e) {}
+            try { localStorage.setItem(cacheKey, JSON.stringify(posProducts)); } catch(e) {}
         } catch(e) {
+            let cached = [];
             try {
-                posProducts = JSON.parse(localStorage.getItem('pos_products_cache_' + brand) || '[]')
+                cached = JSON.parse(localStorage.getItem(cacheKey) || '[]')
                     .map(p => ({ ...p, category: getProductCategory(p) }));
-            } catch(err) { posProducts = []; }
-            notifyPOS('Mode inventaris lokal: ' + e.message, false);
+            } catch(err) { cached = []; }
+            if (!cached.length) throw new Error('Tidak dapat memuat sumber ' +
+                (menuType === 'REGULER' ? 'MENU REGULER' : 'Products') + '. ' + e.message);
+            posProducts = cached;
+            notifyPOS('Menggunakan cache menu lokal karena server tidak dapat dihubungi.', false);
         }
         renderCategoryFilters();
         renderProducts();
         renderInventory();
+        const menuBadge = document.getElementById('active-menu-type-label');
+        if (menuBadge) menuBadge.textContent = menuType === 'REGULER' ? 'MENU REGULER' : 'MENU EXISTING';
     }
 
     function renderProducts() {
@@ -2448,7 +2906,7 @@
         const m = document.getElementById('checkout-modal');
         m.classList.remove('hidden');
         m.classList.add('flex');
-        setTimeout(() => document.getElementById('cash-given')?.focus(), 50);
+        // Jangan otomatis fokus ke nominal tunai agar keyboard HP/tablet tidak langsung terbuka.
     }
 
     function closeCheckoutModal() {
@@ -2498,6 +2956,7 @@
             date: now.toLocaleString('id-ID'),
             dateISO: now.toISOString(),
             cashier: currentPOSAccount.username,
+            customerName: String(document.getElementById('cart-customer-name')?.value || '').trim(),
             brand: currentPOSAccount.brand,
             resto: currentPOSAccount.resto || '',
             salesSource: document.getElementById('pos-sales-source')?.value || 'Reguler',
@@ -2534,6 +2993,8 @@
 
             closeCheckoutModal();
             clearCart();
+            const customerNameInput = document.getElementById('cart-customer-name');
+            if (customerNameInput) customerNameInput.value = '';
             if (window.innerWidth < 768) setMobilePosView('catalog');
             renderHistory();
             refreshDashboard();
@@ -2608,6 +3069,92 @@
         m.classList.remove('flex');
     }
 
+    // ================= PERHITUNGAN STOK LAZATTO & NGEUMI =================
+    function stockStorageKey() {
+        return 'pos_stock_opening_v1_' + String(currentPOSAccount?.username || 'DEFAULT').toLowerCase();
+    }
+    function getStockOpening() {
+        try { return JSON.parse(localStorage.getItem(stockStorageKey()) || '{}') || {}; }
+        catch (e) { return {}; }
+    }
+    function saveStockOpening(key, value) {
+        const data = getStockOpening();
+        data[key] = Math.max(0, Math.floor(Number(value) || 0));
+        try { localStorage.setItem(stockStorageKey(), JSON.stringify(data)); } catch (e) {}
+        refreshDashboard();
+    }
+    function renderStockCalculation(todays) {
+        const host = document.getElementById('stock-calculation-content');
+        const brandLabel = document.getElementById('stock-brand-label');
+        if (!host) return;
+        const brand = String(currentPOSAccount?.brand || '').toUpperCase();
+        if (brandLabel) brandLabel.textContent = brand || 'BRAND POS';
+        const soldByName = {};
+        (todays || []).forEach(tx => (tx.items || []).forEach(item => {
+            const name = String(item.name || '').toLowerCase();
+            soldByName[name] = (soldByName[name] || 0) + (Number(item.qty) || 0);
+        }));
+        const sumSold = matcher => Object.entries(soldByName).reduce((sum, [name, qty]) => matcher(name) ? sum + qty : sum, 0);
+        const opening = getStockOpening();
+        const manualRemain = (key, calculated) => Object.prototype.hasOwnProperty.call(opening, 'remain_' + key)
+            ? Math.max(0, Number(opening['remain_' + key]) || 0) : Math.max(0, calculated);
+        const remainingInput = (key, calculated, label, unit='potong') => {
+            const value = manualRemain(key, calculated);
+            return `<input type="number" min="0" step="1" inputmode="numeric" value="${value}" onchange="saveStockOpening('remain_${key}',this.value)" class="w-20 rounded-md border border-slate-300 bg-white px-2 py-1.5 text-right text-xs font-bold focus:border-indigo-500 focus:outline-none" aria-label="Input sisa matang ${label}"> <span class="text-[10px] text-slate-400">${unit}</span>`;
+        };
+        const varianceDisplay = (actual, expected, unit) => {
+            const diff = actual - expected;
+            if (diff > 0) return `<span class="font-bold text-emerald-600">+${diff} LEBIH</span> <span class="text-[10px] text-slate-400">${unit}</span>`;
+            if (diff < 0) return `<span class="font-bold text-rose-600">${diff} KURANG</span> <span class="text-[10px] text-slate-400">${unit}</span>`;
+            return `<span class="font-bold text-slate-500">0 SESUAI</span> <span class="text-[10px] text-slate-400">${unit}</span>`;
+        };
+        const field = (key, label, packSize, soldQty, unitLabel) => {
+            const packs = Math.max(0, Number(opening[key]) || 0);
+            const totalPieces = packs * packSize;
+            const soldPieces = soldQty * (key === 'mie' ? 1 : 3);
+            const expectedRemain = totalPieces - soldPieces;
+            const actualRemain = manualRemain(key, expectedRemain);
+            return `<tr class="border-t border-slate-100">
+                <td class="px-2 py-2 text-xs font-semibold text-slate-700">${label}<div class="text-[10px] font-normal text-slate-400">1 pack = ${packSize} pcs</div></td>
+                <td class="px-2 py-2 text-center"><input type="number" min="0" step="1" inputmode="numeric" value="${packs}" onchange="saveStockOpening('${key}',this.value)" class="w-16 rounded-md border border-slate-300 px-2 py-1.5 text-center text-xs font-semibold focus:border-indigo-500 focus:outline-none" aria-label="Total pack ${label}"></td>
+                <td class="px-2 py-2 text-right text-xs font-mono">${totalPieces} ${unitLabel}</td>
+                <td class="px-2 py-2 text-right text-xs font-mono text-rose-600">${soldPieces} ${unitLabel}</td>
+                <td class="px-2 py-2 text-right text-xs font-mono font-semibold text-slate-700">${expectedRemain} ${unitLabel}</td>
+                <td class="px-2 py-2 text-right">${remainingInput(key, expectedRemain, label, unitLabel)}</td>
+                <td class="px-2 py-2 text-right text-xs whitespace-nowrap">${varianceDisplay(actualRemain, expectedRemain, unitLabel)}</td>
+            </tr>`;
+        };
+        if (brand.includes('LAZATTO')) {
+            const bags = Math.max(0, Number(opening.totalKantong) || 0);
+            const cuts = [
+                {key:'dada',label:'Dada',match:n=>n.includes('dada'),per:3},
+                {key:'pahaAtas',label:'Paha Atas',match:n=>n.includes('paha atas') || n.includes('paha/atas'),per:2},
+                {key:'sayap',label:'Sayap',match:n=>n.includes('sayap'),per:2},
+                {key:'pahaBawah',label:'Paha Bawah',match:n=>n.includes('paha bawah'),per:2}
+            ];
+            const rows = cuts.map(c => {
+                const sold = sumSold(c.match);
+                const total = bags * c.per;
+                const expected = total - sold;
+                const actual = manualRemain(c.key, expected);
+                return `<tr class="border-t border-slate-100"><td class="px-2 py-2 text-xs font-semibold">${c.label}</td><td class="px-2 py-2 text-right text-xs font-mono">${total}</td><td class="px-2 py-2 text-right text-xs font-mono text-rose-600">${sold}</td><td class="px-2 py-2 text-right text-xs font-mono font-semibold">${expected} potong</td><td class="px-2 py-2 text-right">${remainingInput(c.key, expected, c.label)}</td><td class="px-2 py-2 text-right text-xs whitespace-nowrap">${varianceDisplay(actual, expected, 'potong')}</td></tr>`;
+            }).join('');
+            host.innerHTML = `<div class="flex flex-wrap items-center gap-3 rounded-lg bg-slate-50 p-3"><label class="text-xs font-semibold text-slate-700">Total kantong masuk <input type="number" min="0" step="1" inputmode="numeric" value="${bags}" onchange="saveStockOpening('totalKantong',this.value)" class="ml-2 w-20 rounded-md border border-slate-300 bg-white px-2 py-1.5 text-center text-sm font-bold"></label><span class="text-[10px] text-slate-500">1 kantong = 9 potong (3 dada, 2 paha atas, 2 sayap, 2 paha bawah)</span></div>
+                <div class="overflow-x-auto"><table class="w-full min-w-[850px]"><thead><tr class="text-[10px] uppercase tracking-wide text-slate-500"><th class="px-2 py-2 text-left">Jenis potongan</th><th class="px-2 py-2 text-right">Total potongan</th><th class="px-2 py-2 text-right">Terjual</th><th class="px-2 py-2 text-right">Sisa stok (hitung)</th><th class="px-2 py-2 text-right">Sisa matang (input)</th><th class="px-2 py-2 text-right">Selisih</th></tr></thead><tbody>${rows}</tbody></table></div><p class="mt-2 text-[10px] text-slate-500">Selisih = sisa matang aktual dikurangi sisa stok hasil perhitungan. Nilai positif berarti lebih, negatif berarti kurang.</p>`;
+        } else if (brand.includes('NGEUMI')) {
+            const mieSold = sumSold(n => n.includes('mie') || /(^|\\s)mi($|\\s)/.test(n));
+            const kejuSold = sumSold(n => n.includes('ayam keju') || n.includes('keju ayam'));
+            const lumpiaSold = sumSold(n => n.includes('lumpia ayam') || n.includes('ayam lumpia'));
+            host.innerHTML = `<div class="overflow-x-auto"><table class="w-full min-w-[900px]"><thead><tr class="text-[10px] uppercase tracking-wide text-slate-500"><th class="px-2 py-2 text-left">Produk</th><th class="px-2 py-2 text-center">Total pack</th><th class="px-2 py-2 text-right">Total pcs</th><th class="px-2 py-2 text-right">Terjual (pcs)</th><th class="px-2 py-2 text-right">Sisa stok (hitung)</th><th class="px-2 py-2 text-right">Sisa matang (input)</th><th class="px-2 py-2 text-right">Selisih</th></tr></thead><tbody>
+                ${field('mie','Mie',12,mieSold,'pcs')}
+                ${field('ayamKeju','Ayam Keju',24,kejuSold,'pcs')}
+                ${field('lumpiaAyam','Lumpia Ayam',24,lumpiaSold,'pcs')}
+                </tbody></table></div><p class="text-[10px] text-slate-500">Konversi penjualan: Mie 1 porsi = 1 pcs; Ayam Keju dan Lumpia Ayam 1 porsi = 3 pcs. Isi sisa matang aktual; selisih otomatis menunjukkan lebih atau kurang dari sisa stok hitungan.</p>`;
+        } else {
+            host.innerHTML = '<p class="text-xs text-slate-500">Fitur perhitungan stok tersedia untuk akun POS Lazatto dan Ngeumi.</p>';
+        }
+    }
+
     function refreshDashboard() {
         const rows = Array.isArray(posTransactions) ? posTransactions : [];
         const today = new Date().toLocaleDateString('id-ID');
@@ -2616,6 +3163,8 @@
             const d = t.dateISO ? new Date(t.dateISO) : new Date(t.date || 0);
             return !isNaN(d.getTime()) && d.toLocaleDateString('id-ID') === today && d.getTime() >= shiftStart;
         });
+
+        renderStockCalculation(todays);
 
         const total = arr => arr.reduce((sum, t) => sum + (Number(t.total) || 0), 0);
         const items = arr => arr.reduce((sum, t) => sum + (t.items || []).reduce((a, i) => a + (Number(i.qty) || 0), 0), 0);
@@ -2654,8 +3203,8 @@
         if (recentEl) {
             recentEl.innerHTML = rows.slice(0, 8).map((t, idx) => `
                 <div class="rounded-lg border border-slate-100 p-2.5 flex justify-between items-center gap-2">
-                    <div>
-                        <div class="text-xs font-bold text-slate-800 font-mono">${esc(t.invoice || t.id)} · ${money(t.total)}</div>
+                    <div class="min-w-0 flex-1">
+                        <div class="text-xs font-bold text-slate-800 font-mono break-all">${esc(t.invoice || t.id)} · ${money(t.total)}</div>
                         <div class="text-[10px] text-slate-500">${esc(t.date || '')} · ${esc(t.paymentMethod || '-')}</div>
                     </div>
                     <button onclick="reviewReceipt(posTransactions[${idx}])" class="px-2 py-1 rounded bg-slate-100 text-slate-700 text-xs font-semibold hover:bg-slate-200 cursor-pointer">Struk</button>
@@ -2911,6 +3460,8 @@
 
     // ================= INISIALISASI HALAMAN =================
     document.addEventListener('DOMContentLoaded', async () => {
+        applyThermalFontPreview();
+        startPOSDayChangeWatcher();
         // 1. Tanggal Hari Ini
         const dateEl = document.getElementById('current-date');
         if (dateEl) dateEl.textContent = new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' });
@@ -2930,7 +3481,7 @@
 
         // 4. Registrasi Service Worker PWA (Offline & Installability)
         if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.register('/sw.js').then((reg) => {
+            navigator.serviceWorker.register('./sw.js').then((reg) => {
                 console.log('KasirKu PWA Service Worker aktif:', reg.scope);
             }).catch((err) => {
                 console.warn('PWA SW info:', err);
@@ -2953,6 +3504,19 @@
             if (raw) savedAccount = JSON.parse(raw);
         } catch(e) {}
 
+        // Sesi dari tanggal sebelumnya tidak boleh dipulihkan setelah refresh/reopen.
+        const savedSessionDay = (() => {
+            try { return localStorage.getItem(STORAGE_KEY_SESSION_DAY) || ''; }
+            catch (e) { return ''; }
+        })();
+        if (savedAccount && savedSessionDay && savedSessionDay !== getPOSLocalDay()) {
+            logoutPOSAtDayChange(false);
+            savedAccount = null;
+        } else if (savedAccount && !savedSessionDay) {
+            // Kompatibilitas untuk sesi lama sebelum fitur batas tanggal diterapkan.
+            try { localStorage.setItem(STORAGE_KEY_SESSION_DAY, getPOSLocalDay()); } catch (e) {}
+        }
+
         // Validasi sesi tersimpan langsung ke GAS setiap kali POS dibuka/refresh.
         // Jika akun sudah dihapus/nonaktif atau server tidak dapat diverifikasi,
         // hapus sesi lokal dan tampilkan form login (fail closed).
@@ -2965,7 +3529,7 @@
                 if (sessionCheck.status !== 'success' || !sessionCheck.user) {
                     throw new Error(sessionCheck.message || 'Sesi akun tidak valid.');
                 }
-                savedAccount = sessionCheck.user;
+                savedAccount = { ...sessionCheck.user, menuType: String(savedAccount.menuType || '').toUpperCase() };
             } catch (sessionError) {
                 console.warn('Validasi sesi POS ditolak:', sessionError.message);
                 try { localStorage.removeItem(STORAGE_KEY_ACCOUNT); } catch(e) {}
@@ -2977,33 +3541,7 @@
         }
 
         if (savedAccount && savedAccount.username) {
-            const normalizedType = String(savedAccount.posType || savedAccount.pos_type || savedAccount.type || '').trim().toUpperCase();
-            currentPOSAccount = { ...savedAccount, type: normalizedType, posType: normalizedType };
-            try {
-                const shiftState = ensurePOSShiftIdentity(currentPOSAccount.username);
-                currentShiftStartedAt = shiftState.startedAt;
-                currentShiftId = shiftState.shiftId;
-            } catch(e) {
-                currentShiftStartedAt = Date.now();
-                currentShiftId = 'SHIFT-' + currentShiftStartedAt + '-' + Math.random().toString(36).slice(2, 9).toUpperCase();
-            }
-            document.getElementById('login-overlay').classList.add('hidden');
-            setPOSBrand(currentPOSAccount.brand);
-
-            try {
-                localStorage.setItem(STORAGE_KEY_ACCOUNT, JSON.stringify(currentPOSAccount));
-                posTransactions = JSON.parse(localStorage.getItem('pos_tx_' + currentPOSAccount.username) || '[]');
-                posCart = JSON.parse(localStorage.getItem('pos_cart_' + currentPOSAccount.username) || '[]');
-            } catch(e) {}
-
-            await loadProductsForAccount();
-            renderPOSCart();
-            renderHistory();
-            refreshDashboard();
-
-            // TETAP DI HALAMAN TERAKHIR
-            const savedTab = localStorage.getItem(STORAGE_KEY_TAB) || 'pos';
-            switchTab(savedTab);
+            await activateUserSession(savedAccount);
         } else {
             // Belum login
             document.getElementById('login-overlay').classList.remove('hidden');

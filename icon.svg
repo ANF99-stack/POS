@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="112" fill="#4f46e5"/>
+<rect x="88" y="116" width="336" height="280" rx="28" fill="#fff"/>
+<path d="M70 170h372l-36-72H106z" fill="#c7d2fe"/>
+<path d="M118 170v46c0 24 38 24 38 0v-46m38 0v46c0 24 38 24 38 0v-46m38 0v46c0 24 38 24 38 0v-46m38 0v46c0 24 38 24 38 0v-46" fill="none" stroke="#4f46e5" stroke-width="16" stroke-linecap="round"/>
+<rect x="126" y="250" width="260" height="110" rx="14" fill="#eef2ff"/>
+<text x="256" y="294" font-family="Arial,sans-serif" font-size="42" font-weight="700" text-anchor="middle" fill="#312e81">AE POS</text>
+<text x="256" y="334" font-family="Arial,sans-serif" font-size="23" font-weight="600" text-anchor="middle" fill="#4f46e5">PRIANGAN 2</text>
+</svg>
