@@ -2421,6 +2421,10 @@
         }
     }
 
+    // Pastikan fungsi dapat dipanggil oleh atribut onclick pada tombol pilihan menu.
+    // Eksplisit diekspos ke window agar tetap tersedia pada browser/PWA.
+    window.selectMenuType = selectMenuType;
+
     async function applyMenuType(menuType) {
         activeMenuType = menuType;
         currentPOSAccount.menuType = menuType;
